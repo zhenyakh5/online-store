@@ -7,41 +7,30 @@ import shop.repository.ProductRepository;
 import shop.service.OrderService;
 
 public class Main {
-
     public static void main(String[] args) throws Exception {
-        // 1. Запускаем сервер метрик
+        // Читаем путь из параметра запуска (-Dapp.config=...)
+        String configPath = System.getProperty("app.config", "config/dev.properties");
+        System.out.println("Загрузка конфигурации из: " + configPath);
+
+        // Загружаем конфиг
+        ApplicationConfig config = new ApplicationConfig(configPath);
+        System.out.println("Окружение: " + config.getEnvironment());
+        System.out.println("Лимит товаров в заказе: " + config.getMaxOrderQuantity());
+
         MetricsServer.start();
 
-        ProductRepository productRepository = new InMemoryProductRepository();
-        Product laptop = new Product(1, "Ноутбук", 2500.0, 5);
-        productRepository.save(laptop);
-
+        ProductRepository repo = new InMemoryProductRepository();
+        repo.save(new Product(1, "Ноутбук", 2500.0, 10));
         Customer customer = new Customer(1, "Анна");
-        OrderService orderService = new OrderService(productRepository);
-
-        // 2. Имитируем работу приложения
-        // Успешный заказ
-        orderService.createOrder(1, customer, 1, 2);
-        // Еще один успешный заказ
-        orderService.createOrder(2, customer, 1, 1);
-
-        // Ошибочный заказ (нехватка товара)
-        try {
-            orderService.createOrder(3, customer, 1, 10);
-        } catch (IllegalArgumentException e) {
-            System.out.println("Ожидаемая ошибка: " + e.getMessage());
-        }
-
-        // Ошибочный заказ (товар не найден)
-        try {
-            orderService.createOrder(4, customer, 999, 1);
-        } catch (IllegalArgumentException e) {
-            System.out.println("Ожидаемая ошибка: " + e.getMessage());
-        }
-
-        System.out.println("Приложение работает. Метрики доступны на http://localhost:8080/metrics");
         
-        // Держим приложение запущенным, чтобы Prometheus мог собирать метрики
-        Thread.sleep(600000); // 10 минут
+        OrderService orderService = new OrderService(repo, config);
+
+        // Пробуем заказать 3 штуки. В dev (лимит 5) - успешно. В test (лимит 2) - ошибка.
+        try {
+            orderService.createOrder(1, customer, 1, 3);
+            System.out.println("Успешно заказано 3 шт.");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Ожидаемая ошибка: " + e.getMessage());
+        }
     }
 }

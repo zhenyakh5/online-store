@@ -6,21 +6,22 @@ pipeline {
         maven 'maven'
     }
 
+    // Добавляем параметр выбора окружения
+    parameters {
+        choice(name: 'ENVIRONMENT', choices: ['dev', 'test'], description: 'Выберите окружение для сборки')
+    }
+
     stages {
-        stage('Check Structure') {
+        stage('Checkout') {
             steps {
-                bat '''
-                    echo Checking project structure...
-                    if exist pom.xml (echo pom.xml: OK) else (echo pom.xml: MISSING & exit /b 1)
-                    if exist Jenkinsfile (echo Jenkinsfile: OK) else (echo Jenkinsfile: MISSING & exit /b 1)
-                    if exist src (echo src: OK) else (echo src: MISSING & exit /b 1)
-                '''
+                checkout scm
             }
         }
 
         stage('Build') {
             steps {
-                bat 'mvn compile'
+                // Передаем параметр app.config в Maven
+                bat "mvn clean compile -Dapp.config=config/${params.ENVIRONMENT}.properties"
             }
         }
 
@@ -32,7 +33,8 @@ pipeline {
 
         stage('Test') {
             steps {
-                bat 'mvn test'
+                // Передаем параметр в тесты
+                bat "mvn test -Dapp.config=config/${params.ENVIRONMENT}.properties"
             }
         }
 
@@ -42,5 +44,15 @@ pipeline {
             }
         }
 
+        stage('Run with Secret') {
+            steps {
+                // Безопасная передача секрета через Jenkins Credentials
+                withCredentials([string(credentialsId: 'shop-secret-token', variable: 'APP_SECRET_TOKEN')]) {
+                    // Секрет доступен как переменная окружения APP_SECRET_TOKEN
+                    // В логах он будет замаскирован звездочками
+                    bat "mvn exec:java -Dapp.config=config/${params.ENVIRONMENT}.properties -Dexec.args=\"--secret=\${APP_SECRET_TOKEN}\""
+                }
+            }
+        }
     }
 }
