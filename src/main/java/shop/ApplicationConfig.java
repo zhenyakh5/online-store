@@ -10,17 +10,23 @@ public class ApplicationConfig {
     private final String environment;
     private final int maxOrderQuantity;
 
+    // Конструктор для загрузки из файла
     public ApplicationConfig(String configPath) {
         Properties properties = new Properties();
-        
-        // Загрузка файла
         try (InputStream input = new FileInputStream(configPath)) {
             properties.load(input);
         } catch (IOException e) {
             throw new IllegalArgumentException("Не удалось загрузить файл конфигурации: " + configPath, e);
         }
+        init(properties);
+    }
 
-        // Проверка обязательных параметров
+    // НОВЫЙ конструктор для тестов (принимает готовые настройки)
+    public ApplicationConfig(Properties properties) {
+        init(properties);
+    }
+
+    private void init(Properties properties) {
         this.environment = properties.getProperty("app.environment");
         if (environment == null || environment.trim().isEmpty()) {
             throw new IllegalArgumentException("Ошибка конфигурации: отсутствует параметр 'app.environment'");
@@ -31,7 +37,6 @@ public class ApplicationConfig {
             throw new IllegalArgumentException("Ошибка конфигурации: отсутствует параметр 'max.order.quantity'");
         }
 
-        // Преобразование типов и проверка значений
         try {
             this.maxOrderQuantity = Integer.parseInt(maxOrderStr);
             if (maxOrderQuantity <= 0) {
