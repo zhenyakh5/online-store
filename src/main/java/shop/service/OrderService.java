@@ -50,10 +50,10 @@ public class OrderService {
 
             // ПРОВЕРКА ИЗ КОНФИГА
             if (quantity > config.getMaxOrderQuantity()) {
-                LOG.warn("Превышен лимит товаров в заказе. Лимит: {}, Запрошено: {}", 
+                LOG.warn("A lot of items. Limit: {}, Requested: {}", 
                         config.getMaxOrderQuantity(), quantity);
                 throw new IllegalArgumentException(
-                        "Превышен лимит количества товаров в одном заказе: " + config.getMaxOrderQuantity());
+                        "Items in orders more than limit " + config.getMaxOrderQuantity());
             }
 
             if (quantity <= 0) {
@@ -62,14 +62,14 @@ public class OrderService {
             }
 
             if (product.getStockQuantity() < quantity) {
-                LOG.warn("Недостаточно товара на складе: доступно={}, запрошено={}", 
+                LOG.warn("The are no items: доступно={}, запрошено={}", 
                         product.getStockQuantity(), quantity);
-                throw new IllegalArgumentException("Недостаточное кол-во товара на складе.");
+                throw new IllegalArgumentException("The are no items.");
             }
 
             product.setStockQuantity(product.getStockQuantity() - quantity);
             successOrders.increment();
-            LOG.info("Заказ успешно оформлен: orderId={}", orderId);
+            LOG.info("Order created : orderId={}", orderId);
             return new Order(orderId, customer, product, quantity);
             
         } catch (IllegalArgumentException e) {
