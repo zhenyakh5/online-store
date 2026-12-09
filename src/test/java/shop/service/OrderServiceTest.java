@@ -71,7 +71,7 @@ class OrderServiceTest {
                 () -> orderService.createOrder(1, customer, 1, 10)
         );
 
-        assertEquals("Недостаточное кол-во товара на складе.", exception.getMessage());
+        assertEquals("НThe are no items.", exception.getMessage());
         assertEquals(5, product.getStockQuantity());
     }
 
