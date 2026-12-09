@@ -22,8 +22,8 @@ class OrderServiceTest {
     @BeforeEach
     void setUp() {
         Properties props = new Properties();
-        props.setProperty("app.environment", "test");cd
-        props.setProperty("max.order.quantity", "10"); // Лимит 10, чтобы старые тесты проходили
+        props.setProperty("app.environment", "test");
+        props.setProperty("max.order.quantity", "10");
         config = new ApplicationConfig(props);
     }
 
