@@ -22,7 +22,7 @@ class OrderServiceTest {
     @BeforeEach
     void setUp() {
         Properties props = new Properties();
-        props.setProperty("app.environment", "test");
+        props.setProperty("app.environment", "test");cd
         props.setProperty("max.order.quantity", "10"); // Лимит 10, чтобы старые тесты проходили
         config = new ApplicationConfig(props);
     }
@@ -71,7 +71,7 @@ class OrderServiceTest {
                 () -> orderService.createOrder(1, customer, 1, 10)
         );
 
-        assertEquals("НThe are no items.", exception.getMessage());
+        assertEquals("The are no items.", exception.getMessage());
         assertEquals(5, product.getStockQuantity());
     }
 
