@@ -16,7 +16,7 @@ public class OrderService {
     private static final Logger LOG = LoggerFactory.getLogger(OrderService.class);
 
     private final ProductRepository productRepository;
-    private final ApplicationConfig config; // Внедряем конфигурацию
+    private final ApplicationConfig config;
     
     private final Counter totalOrders;
     private final Counter successOrders;

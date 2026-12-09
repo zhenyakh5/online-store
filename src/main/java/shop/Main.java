@@ -8,11 +8,9 @@ import shop.service.OrderService;
 
 public class Main {
     public static void main(String[] args) throws Exception {
-        // Читаем путь из параметра запуска (-Dapp.config=...)
         String configPath = System.getProperty("app.config", "config/dev.properties");
         System.out.println("Загрузка конфигурации из: " + configPath);
 
-        // Загружаем конфиг
         ApplicationConfig config = new ApplicationConfig(configPath);
         System.out.println("Окружение: " + config.getEnvironment());
         System.out.println("Лимит товаров в заказе: " + config.getMaxOrderQuantity());

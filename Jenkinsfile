@@ -44,9 +44,7 @@ pipeline {
         stage('Check Secret') {
             steps {
                 withCredentials([string(credentialsId: 'shop-secret-token', variable: 'APP_SECRET_TOKEN')]) {
-                    // Выводим длину секрета, чтобы доказать, что он передан, 
-                    // но не выводим сам секрет (это правило безопасности)
-                    bat "echo Secret length is: %APP_SECRET_TOKEN:~0,0% && echo Secret received successfully!"
+                    bat "echo Secret received successfully!"
                 }
             }
         }

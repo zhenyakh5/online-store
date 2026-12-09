@@ -17,6 +17,7 @@
     </properties>
 
     <dependencies>
+        <!-- JUnit для тестов -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
@@ -24,45 +25,34 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- SLF4J: интерфейс логирования -->
+        <!-- SLF4J и Logback для ЛР№5 -->
         <dependency>
             <groupId>org.slf4j</groupId>
             <artifactId>slf4j-api</artifactId>
             <version>2.0.13</version>
         </dependency>
-
-        <!-- Logback: реализация SLF4J -->
         <dependency>
             <groupId>ch.qos.logback</groupId>
             <artifactId>logback-classic</artifactId>
             <version>1.5.6</version>
         </dependency>
 
-        <!-- Micrometer Core -->
+        <!-- Micrometer и Prometheus для ЛР№6 -->
         <dependency>
             <groupId>io.micrometer</groupId>
             <artifactId>micrometer-core</artifactId>
             <version>1.12.5</version>
         </dependency>
-
-        <!-- Micrometer Prometheus Registry -->
         <dependency>
             <groupId>io.micrometer</groupId>
             <artifactId>micrometer-registry-prometheus</artifactId>
             <version>1.12.5</version>
         </dependency>
-
-        <!-- HTTP Server для отдачи метрик -->
-        <dependency>
-            <groupId>io.prometheus</groupId>
-            <artifactId>simpleclient_httpserver</artifactId>
-            <version>0.16.0</version>
-        </dependency>
     </dependencies>
 
     <build>
         <plugins>
-            <!-- Checkstyle: статический анализ -->
+            <!-- Checkstyle для ЛР№5 -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-checkstyle-plugin</artifactId>
@@ -75,15 +65,9 @@
                     <includeTestSourceDirectory>true</includeTestSourceDirectory>
                 </configuration>
             </plugin>
-            <!-- Плагин для запуска Main.java из терминала -->
-            <plugin>
-                <groupId>org.codehaus.mojo</groupId>
-                <artifactId>exec-maven-plugin</artifactId>
-                <version>3.1.0</version>
-                <configuration>
-                    <mainClass>shop.Main</mainClass>
-                </configuration>
-            </plugin>
+
+            <!-- Exec плагин для запуска Main (ЛР№6, 7) -->
+            <!-- ВАЖНО: Он должен быть здесь только ОДИН раз! -->
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>exec-maven-plugin</artifactId>
@@ -94,20 +78,4 @@
             </plugin>
         </plugins>
     </build>
-
-    <profiles>
-        <profile>
-            <id>dev</id>
-            <properties>
-                <app.environment>development</app.environment>
-            </properties>
-        </profile>
-        <profile>
-            <id>prod</id>
-            <properties>
-                <app.environment>production</app.environment>
-            </properties>
-        </profile>
-    </profiles>
-
 </project>

@@ -21,7 +21,6 @@ class OrderServiceTest {
 
     @BeforeEach
     void setUp() {
-        // Создаем тестовую конфигурацию прямо в памяти
         Properties props = new Properties();
         props.setProperty("app.environment", "test");
         props.setProperty("max.order.quantity", "10"); // Лимит 10, чтобы старые тесты проходили
@@ -35,7 +34,7 @@ class OrderServiceTest {
         repository.save(product);
 
         Customer customer = new Customer(1, "Анна");
-        OrderService orderService = new OrderService(repository, config); // Передаем config
+        OrderService orderService = new OrderService(repository, config);
 
         Order order = orderService.createOrder(1, customer, 1, 2);
 
@@ -52,10 +51,9 @@ class OrderServiceTest {
         repository.save(product);
 
         Customer customer = new Customer(1, "Анна");
-        OrderService orderService = new OrderService(repository, config); // Передаем config
+        OrderService orderService = new OrderService(repository, config);
 
-        assertThrows(
-                IllegalArgumentException.class,
+        assertThrows(IllegalArgumentException.class,
                 () -> orderService.createOrder(1, customer, 1, 0)
         );
     }
@@ -67,10 +65,9 @@ class OrderServiceTest {
         repository.save(product);
 
         Customer customer = new Customer(1, "Анна");
-        OrderService orderService = new OrderService(repository, config); // Передаем config
+        OrderService orderService = new OrderService(repository, config);
 
-        IllegalArgumentException exception = assertThrows(
-                IllegalArgumentException.class,
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
                 () -> orderService.createOrder(1, customer, 1, 10)
         );
 

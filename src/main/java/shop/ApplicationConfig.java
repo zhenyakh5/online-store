@@ -7,8 +7,8 @@ import java.util.Properties;
 
 public class ApplicationConfig {
 
-    private String environment; // Убрали final
-    private int maxOrderQuantity; // Убрали final
+    private String environment;
+    private int maxOrderQuantity;
 
     // Конструктор для загрузки из файла
     public ApplicationConfig(String configPath) {
